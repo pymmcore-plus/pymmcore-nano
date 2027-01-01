@@ -44,11 +44,11 @@ jobs:
         if: runner.os == 'Windows'
         with:
           arch: x64
-      - uses: astral-sh/setup-uv@v10.2.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uv run scripts/extract_version.py --update
 
       - name: Build wheels
-        uses: pypa/cibuildwheel@v4.3
+        uses: pypa/cibuildwheel@v4.4
         env:
           CIBW_BUILD: ${{ matrix.python && format('{0}-*', matrix.python) }}
           CIBW_ARCHS_MACOS: "${{ matrix.macos_arch }}"
@@ -72,7 +72,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: astral-sh/setup-uv@v10.2.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Build sdist
         run: |
           uv run scripts/extract_version.py --update
